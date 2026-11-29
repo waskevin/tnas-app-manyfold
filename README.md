@@ -7,7 +7,7 @@ TOS 应用仓库说明：Manyfold 的容器化部署与应用中心打包准备�
 Manyfold 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://manyfold.app
-- Docker 镜像：linuxserver/manyfold:0.154.1
+- Docker 镜像：lscr.io/linuxserver/manyfold:0.154.1
 - 项目仓库：https://github.com/waskevin/tnas-app-manyfold
 
 ## 双架构支持
@@ -29,7 +29,7 @@ docker run -d --name manyfold --restart unless-stopped -e TZ=Asia/Shanghai linux
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- 配置项以 Manyfold 与 LinuxServer 官方镜像文档为准；Web UI 使用端口 3214，TOS 映射为 10555。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
@@ -40,6 +40,12 @@ docker run -d --name manyfold --restart unless-stopped -e TZ=Asia/Shanghai linux
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 Manyfold 上游项目许可证为准。
 - 本仓库仅包含 TerraMaster 应用说明与打包准备文件，不代表已提交 TerraMaster 审核。
+
+## 真实 NAS 预检证据
+
+- x86_64 NAS 运行截图：`precheck-screenshots/manyfold/x86_64/run-official.png`
+- 预检结果：HTTP 302 跳转到 Manyfold 用户页面，容器与 Redis 均正常运行。
+- 证据仅用于审核资料，不代表 aarch64 已在本次预检中实机启动。
 
 ## 相关链接
 
