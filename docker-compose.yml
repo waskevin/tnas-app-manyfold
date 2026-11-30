@@ -7,7 +7,7 @@ services:
       - ./redis:/data
 
   manyfold:
-    image: lscr.io/linuxserver/manyfold:0.154.1
+    image: linuxserver/manyfold:0.154.1
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
