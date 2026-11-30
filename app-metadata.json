@@ -1,13 +1,12 @@
 {
   "name": "Manyfold",
   "source": "https://manyfold.app",
-  "docker_image": "lscr.io/linuxserver/manyfold:0.154.1",
+  "docker_image": "linuxserver/manyfold:0.154.1",
   "version": "0.154.1",
   "repository": "https://github.com/waskevin/tnas-app-manyfold",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "Manyfold container application prepared for TerraMaster TOS",
-  "submission_status": "not_submitted"
+  "description": "Manyfold container application prepared for TerraMaster TOS"
 }
