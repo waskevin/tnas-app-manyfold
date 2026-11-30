@@ -22,7 +22,7 @@ Manyfold 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name manyfold --restart unless-stopped -p 10555:3214 -e TZ=Asia/Shanghai -e PUID=1000 -e PGID=1000 -e SECRET_KEY_BASE=change-me-manyfold-secret -v ./config:/config -v ./models:/models manyfold3d/manyfold-solo:0.154.1
+docker run -d --name manyfold --restart unless-stopped -p 10555:3214 -e TZ=Asia/Shanghai -e PUID=1000 -e PGID=1000 -e SECRET_KEY_BASE='<generate-a-long-random-secret>' -v ./config:/config -v ./models:/models manyfold3d/manyfold-solo:0.154.1
 ```
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
