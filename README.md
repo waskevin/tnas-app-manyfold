@@ -40,17 +40,10 @@ docker run -d --name manyfold --restart unless-stopped -e TZ=Asia/Shanghai linux
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 Manyfold 上游项目许可证为准。
 
-## 真实 NAS 预检证据
-
-- x86_64 NAS 运行截图：`precheck-screenshots/manyfold/x86_64/run-official.png`
-- 预检结果：HTTP 302 跳转到 Manyfold 用户页面，容器与 Redis 均正常运行。
-- 证据仅用于审核资料，不代表 aarch64 已在本次预检中实机启动。
-
 ## 相关链接
 
 - 上游：https://manyfold.app
 - 镜像：https://hub.docker.com/r/linuxserver/manyfold
-
 
 ## 仓库文件
 
