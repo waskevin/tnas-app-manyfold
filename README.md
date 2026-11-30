@@ -7,7 +7,7 @@ Manyfold  是面向 TerraMaster TOS 的应用说明与部署文档。
 Manyfold 是一个可在自有 NAS 上运行的容器应用。
 
 - 上游项目：https://manyfold.app
-- Docker 镜像：lscr.io/linuxserver/manyfold:0.154.1
+- Docker 镜像：manyfold3d/manyfold-solo:0.154.1（Manyfold 官方 Docker Hub 镜像）
 - 项目仓库：https://github.com/waskevin/tnas-app-manyfold
 
 ## 双架构支持
@@ -17,25 +17,25 @@ Manyfold 是一个可在自有 NAS 上运行的容器应用。
 - linux/amd64（x86_64）
 - linux/arm64（aarch64）
 
-镜像版本固定为 0.154.1，不使用 latest。发布前应分别在 amd64 与 arm64 节点完成镜像拉取和启动检查。
+镜像版本固定为 0.154.1，不使用 latest。官方 Solo 镜像内置数据库和 Redis，按官方文档支持 amd64 与 arm64；发布前仍应分别在两种架构节点完成镜像拉取和启动检查。
 
 ## Docker 运行示例
 
 ```bash
-docker run -d --name manyfold --restart unless-stopped -e TZ=Asia/Shanghai linuxserver/manyfold:0.154.1
+docker run -d --name manyfold --restart unless-stopped -p 10555:3214 -e TZ=Asia/Shanghai -e PUID=1000 -e PGID=1000 -e SECRET_KEY_BASE=change-me-manyfold-secret -v ./config:/config -v ./models:/models manyfold3d/manyfold-solo:0.154.1
 ```
 
 如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
 
 ## 配置与数据
 
-- 配置项以 Manyfold 与 LinuxServer 官方镜像文档为准；Web UI 使用端口 3214，TOS 映射为 10555。
+- 配置项以 Manyfold 官方文档为准；Web UI 使用容器端口 3214，TOS 映射为 10555。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
 ## 合规与维护
 
-- 来源：上游项目和 Docker Hub 镜像。
+- 来源：Manyfold 上游项目和其官方 Docker Hub 镜像。
 - 版本：固定版本标签，变更时更新说明。
 - 权限：默认不使用 privileged 和 host network。
 - 许可证：以 Manyfold 上游项目许可证为准。
@@ -43,7 +43,7 @@ docker run -d --name manyfold --restart unless-stopped -e TZ=Asia/Shanghai linux
 ## 相关链接
 
 - 上游：https://manyfold.app
-- 镜像：https://hub.docker.com/r/linuxserver/manyfold
+- 镜像：https://hub.docker.com/r/manyfold3d/manyfold-solo
 
 ## 仓库文件
 

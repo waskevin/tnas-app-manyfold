@@ -1,7 +1,7 @@
 {
   "name": "Manyfold",
   "source": "https://manyfold.app",
-  "docker_image": "linuxserver/manyfold:0.154.1",
+  "docker_image": "manyfold3d/manyfold-solo:0.154.1",
   "version": "0.154.1",
   "repository": "https://github.com/waskevin/tnas-app-manyfold",
   "architectures": [

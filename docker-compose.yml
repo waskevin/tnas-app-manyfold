@@ -1,25 +1,14 @@
 services:
-  redis:
-    image: redis:7-alpine
-    restart: unless-stopped
-    command: ["redis-server", "--appendonly", "yes"]
-    volumes:
-      - ./redis:/data
-
   manyfold:
-    image: linuxserver/manyfold:0.154.1
+    image: manyfold3d/manyfold-solo:0.154.1
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
       PUID: "1000"
       PGID: "1000"
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:?set_a_long_random_secret_key}
-      DATABASE_URL: sqlite3:/config/manyfold.sqlite3
-      REDIS_URL: redis://redis:6379
     ports:
       - "10555:3214"
     volumes:
       - ./config:/config
       - ./models:/models
-    depends_on:
-      - redis
